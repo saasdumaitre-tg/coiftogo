@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coif'Togo — Gérez votre salon autrement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD4;
+    --gold-dim: #7A6530;
+    --bg: #080807;
+    --bg2: #0F0E0C;
+    --bg3: #181714;
+    --bg4: #201F1B;
+    --border: rgba(201,168,76,0.15);
+    --border-bright: rgba(201,168,76,0.35);
+    --text: #F2EEE8;
+    --text-dim: #9A9488;
+    --text-muted: #504E49;
+    --green: #52C97A;
+    --cream: #FAF7F2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,8,7,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav-link:hover { color: var(--text); }
+
+  .nav-cta {
+    padding: 9px 20px;
+    background: var(--gold);
+    color: var(--bg);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 80px;
+  }
+
+  /* Background radials */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 30%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 60% at 60% 80%, rgba(201,168,76,0.03) 0%, transparent 50%);
+  }
+
+  /* Geometric lines */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+
+  .hero-lines svg { width: 100%; height: 100%; }
+
+  .hero-content {
+    max-width: 900px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border-bright);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--text);
+    margin-bottom: 24px;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title .line2 {
+    display: block;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.7em;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    animation: fadeDown 0.6s ease 0.2s both;
+  }
+
+  .hero-sub strong { color: var(--text); }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+    animation: fadeDown 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--gold), #A8822A);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+    letter-spacing: 0.02em;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.45); }
+
+  .btn-ghost {
+    padding: 16px 32px;
+    background: transparent;
+    color: var(--text-dim);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border-bright);
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--gold); }
+
+  /* HERO STATS ROW */
+  .hero-stats {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--bg2);
+    animation: fadeDown 0.6s ease 0.4s both;
+  }
+
+  .hstat {
+    flex: 1;
+    padding: 20px 16px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .hstat:last-child { border-right: none; }
+
+  .hstat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hstat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* Floating mockup */
+  .hero-mockup {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    opacity: 0.12;
+    pointer-events: none;
+    display: none;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 100px 40px; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .section-center { text-align: center; }
+  .section-center .section-sub { margin: 0 auto; }
+
+  /* GOLD DIVIDER */
+  .gold-line {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 24px;
+  }
+
+  .section-center .gold-line { margin: 0 auto 24px; }
+
+  /* ===== PROBLÈME ===== */
+  .problem-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .prob-item {
+    padding: 32px 28px;
+    background: var(--bg3);
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .prob-item:last-child { border-right: none; }
+  .prob-item:hover { background: var(--bg4); }
+
+  .prob-icon { font-size: 32px; margin-bottom: 16px; }
+  .prob-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .prob-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+
+  .prob-item::before {
+    content: '✕';
+    position: absolute;
+    top: 20px; right: 20px;
+    color: rgba(224,82,82,0.4);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ===== FEATURES ===== */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .feat-card {
+    padding: 40px 36px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .feat-card:first-child { border-radius: 12px 0 0 0; }
+  .feat-card:nth-child(2) { border-radius: 0 12px 0 0; }
+  .feat-card:nth-child(3) { border-radius: 0 0 0 12px; }
+  .feat-card:last-child { border-radius: 0 0 12px 0; }
+
+  .feat-card:hover { border-color: var(--border-bright); }
+
+  .feat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .feat-card:hover::before { opacity: 1; }
+
+  .feat-icon {
+    width: 52px; height: 52px;
+    border-radius: 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .feat-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 10px; font-family: 'Cormorant Garamond', serif; }
+  .feat-desc { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 16px; }
+
+  .feat-points { display: flex; flex-direction: column; gap: 6px; }
+  .feat-point {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .feat-point::before { content: '✦'; color: var(--gold); font-size: 10px; flex-shrink: 0; }
+
+  /* BIG FEATURE CARD */
+  .feat-card.big {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    border-radius: 12px 12px 0 0;
+    padding: 48px;
+  }
+
+  .feat-card.big .feat-visual {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mini-post {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg4);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .mini-post-img { width: 42px; height: 42px; border-radius: 6px; background: var(--bg2); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .mini-post-info { flex: 1; }
+  .mp-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .mp-stat { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .mp-likes { font-size: 12px; color: var(--gold); }
+
+  /* ===== COMPTES APPRENTIS ===== */
+  .roles-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+  }
+
+  .role-card {
+    padding: 32px 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .role-card:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+
+  .role-card.patron {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+    border-color: var(--border-bright);
+  }
+
+  .role-card.senior { background: var(--bg3); }
+  .role-card.junior { background: var(--bg3); }
+
+  .role-icon { font-size: 36px; margin-bottom: 16px; }
+  .role-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .role-card.patron .role-name { color: var(--gold); }
+
+  .role-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+  .role-card.patron .role-badge { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .role-card.senior .role-badge { background: rgba(82,148,224,0.1); color: #5294E0; border: 1px solid rgba(82,148,224,0.2); }
+  .role-card.junior .role-badge { background: var(--bg4); color: var(--text-dim); border: 1px solid var(--border); }
+
+  .role-perms { display: flex; flex-direction: column; gap: 8px; }
+
+  .perm-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .perm-item.yes { color: var(--text-dim); }
+  .perm-item.no { color: var(--text-muted); }
+  .perm-item.yes::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 12px; width: 16px; }
+  .perm-item.no::before { content: '✕'; color: var(--text-muted); font-weight: 700; font-size: 12px; width: 16px; }
+
+  /* ===== PRICING ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .price-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .price-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+  .price-card.popular {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .popular-tag {
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .price-header {
+    padding: 32px 28px 24px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .price-card.popular .price-header { background: linear-gradient(135deg, rgba(201,168,76,0.08), var(--bg2)); }
+
+  .price-plan { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .price-amount.gold { color: var(--gold); }
+  .price-currency { font-family: 'DM Sans', sans-serif; font-size: 18px; color: var(--text-dim); }
+  .price-period { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .price-for { font-size: 13px; color: var(--text-dim); margin-top: 8px; }
+
+  .price-body { padding: 24px 28px 28px; background: var(--bg3); }
+
+  .price-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+  .pf-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .pf-item::before { content: '✦'; color: var(--gold); font-size: 10px; margin-top: 2px; flex-shrink: 0; }
+  .pf-item.dim::before { color: var(--text-muted); }
+  .pf-item.dim { color: var(--text-muted); }
+
+  .price-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .price-btn.gold-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 24px rgba(201,168,76,0.3);
+  }
+  .price-btn.gold-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 32px rgba(201,168,76,0.4); }
+
+  .price-btn.outline-btn {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .price-btn.outline-btn:hover { border-color: var(--gold); color: var(--text); }
+
+  /* ===== TESTIMONIALS ===== */
+  .testi-section { background: var(--bg2); border-top: 1px solid var(--border); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+  }
+
+  .testi-card {
+    padding: 28px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .testi-card:hover { border-color: var(--border-bright); }
+
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .testi-salon { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 700px;
+    margin: 56px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .faq-q {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg2);
+    transition: background 0.15s;
+    gap: 16px;
+  }
+  .faq-q:hover { background: var(--bg3); }
+
+  .faq-icon { color: var(--gold); font-size: 18px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-a {
+    display: none;
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item.open .faq-a { display: block; padding-top: 16px; }
+
+  /* ===== CTA FINAL ===== */
+  .cta-section {
+    background: linear-gradient(160deg, #0F0E0C 0%, #181510 50%, #0F0E0C 100%);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow {
+    position: absolute;
+    width: 600px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-input {
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-bright);
+    background: var(--bg3);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    width: 280px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-input:focus { border-color: var(--gold); }
+  .cta-input::placeholder { color: var(--text-muted); }
+
+  .cta-note { font-size: 12px; color: var(--text-muted); margin-top: 14px; position: relative; z-index: 2; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+  .footer-copy { font-size: 12px; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-link { font-size: 12px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+  .footer-link:hover { color: var(--gold); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .hero { padding: 80px 20px 60px; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feat-card.big { grid-template-columns: 1fr; }
+    .roles-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; }
+    footer { flex-direction: column; text-align: center; padding: 30px 20px; }
+  }
+
+  /* ANIMATIONS ON SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Coif'Togo</div>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Fonctionnalités</a>
+    <a href="#roles" class="nav-link">Équipe</a>
+    <a href="#pricing" class="nav-link">Tarifs</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+    <a href="#cta" class="nav-cta">Essayer gratuitement</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <circle cx="200" cy="400" r="300" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
+      <circle cx="200" cy="400" r="500" fill="none" stroke="#C9A84C" stroke-width="0.3"/>
+      <circle cx="1000" cy="300" r="200" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="0" y1="400" x2="1200" y2="400" stroke="#C9A84C" stroke-width="0.3"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Coif'Togo — Atakpamé &amp; Togo</div>
+
+    <h1 class="hero-title">
+      Gérez votre salon<br>
+      <em>autrement.</em>
+      <span class="line2">Simplement. Élégamment.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Le premier logiciel de gestion conçu <strong>pour les salons de coiffure togolais</strong>. Agenda, clients, caisse, stock, publications — tout en un, sur votre téléphone.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">✦ Commencer gratuitement</a>
+      <a href="#features" class="btn-ghost">Voir les fonctionnalités →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val">2 min</div>
+        <div class="hstat-label">Pour configurer</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">0 XOF</div>
+        <div class="hstat-label">Le 1er mois</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">T-Money</div>
+        <div class="hstat-label">Paiement local</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val">24/7</div>
+        <div class="hstat-label">Support SMS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈME -->
+<section class="problem-section reveal">
+  <div class="section-label">Le problème</div>
+  <div class="gold-line"></div>
+  <h2 class="section-title">Vous gérez encore tout<br><em>à la main ?</em></h2>
+  <p class="section-sub">Comme 95% des salons au Togo. On a pensé Coif'Togo exactement pour vous.</p>
+
+  <div class="problem-grid">
+    <div class="prob-item">
+      <div class="prob-icon">📒</div>
+      <div class="prob-title">Le cahier des rendez-vous</div>
+      <div class="prob-desc">Illisible, perdu, ou rempli de ratures. Des clients oubliés, des créneaux ratés.</div>
+    </div>
+    <div class="prob-item">
+      <div class="prob-icon">💸</div>
+      <div class="prob-title">La caisse introuvable</div>
+      <div class="prob-desc">Vous ne savez pas exactement combien vous gagnez par semaine. Aucun suivi clair.</div>
+    </div>
+    <div class="prob-item">
+      <div class="prob-icon">📦</div>
+      <div class="prob-title">Le stock qui manque</div>
+      <div class="prob-desc">Vous découvrez en plein travail que la coloration est épuisée. Situation embarrassante.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">Fonctionnalités</div>
+  <div class="gold-line"></div>
+  <h2 class="section-title">Tout ce dont votre<br>salon a besoin</h2>
+
+  <div class="features-grid">
+
+    <!-- BIG : Publications -->
+    <div class="feat-card big reveal">
+      <div>
+        <div class="feat-icon">📸</div>
+        <div class="feat-title">Publications & Vitrine Digitale</div>
+        <div class="feat-desc">Publiez vos photos et vidéos de réalisations. Vos clients les voient, les partagent, et réservent directement depuis la publication. C'est votre Instagram — intégré à votre outil de gestion.</div>
+        <div class="feat-points">
+          <div class="feat-point">Photos, vidéos courtes et carrousels</div>
+          <div class="feat-point">Bouton "Réserver ce style" sous chaque post</div>
+          <div class="feat-point">Offres promotionnelles mises en avant</div>
+          <div class="feat-point">Découverte par les clients de votre ville</div>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="mini-post">
+          <div class="mini-post-img">💇‍♀️</div>
+          <div class="mini-post-info">
+            <div class="mp-name">Brushing naturel — Kofi</div>
+            <div class="mp-stat">Salon Prestige · Atakpamé</div>
+          </div>
+          <div class="mp-likes">❤️ 84</div>
+        </div>
+        <div class="mini-post">
+          <div class="mini-post-img">💇‍♀️</div>
+          <div class="mini-post-info">
+            <div class="mp-name">Box Braids — Fatou</div>
+            <div class="mp-stat">Salon Prestige · Atakpamé</div>
+          </div>
+          <div class="mp-likes">❤️ 127</div>
+        </div>
+        <div class="mini-post">
+          <div class="mini-post-img">🧔</div>
+          <div class="mini-post-info">
+            <div class="mp-name">Coupe + Barbe — Kofi</div>
+            <div class="mp-stat">Salon Prestige · Atakpamé</div>
+          </div>
+          <div class="mp-likes">❤️ 56</div>
+        </div>
+        <div style="text-align:center;padding:10px 0">
+          <button class="btn-primary" style="font-size:13px;padding:10px 20px">Réserver ce style →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-icon">📅</div>
+      <div class="feat-title">Agenda & Rendez-vous</div>
+      <div class="feat-desc">Vos clients réservent en ligne, 24h/24. Plus d'appels manqués. Rappels SMS automatiques avant chaque RDV.</div>
+      <div class="feat-points">
+        <div class="feat-point">Réservation en ligne par les clients</div>
+        <div class="feat-point">Rappels SMS automatiques</div>
+        <div class="feat-point">Agenda par coiffeur</div>
+        <div class="feat-point">Gestion des annulations</div>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-icon">💰</div>
+      <div class="feat-title">Caisse & Paiements</div>
+      <div class="feat-desc">Encaissez en cash ou Mobile Money. Suivez votre chiffre d'affaires en temps réel. Exportez vos rapports chaque mois.</div>
+      <div class="feat-points">
+        <div class="feat-point">T-Money, Flooz, Moov Money</div>
+        <div class="feat-point">Tableau de bord financier</div>
+        <div class="feat-point">Rapports mensuels exportables</div>
+        <div class="feat-point">Historique complet des transactions</div>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-icon">👥</div>
+      <div class="feat-title">Gestion des Clients</div>
+      <div class="feat-desc">Une fiche par client avec son historique, ses préférences, ses allergies. Fidélisez ceux qui ne reviennent plus avec des rappels automatiques.</div>
+      <div class="feat-points">
+        <div class="feat-point">Fiche client complète</div>
+        <div class="feat-point">Historique des visites</div>
+        <div class="feat-point">SMS "Ça fait 2 mois, on vous manque !"</div>
+        <div class="feat-point">Allergies et préférences notées</div>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-icon">📦</div>
+      <div class="feat-title">Gestion du Stock</div>
+      <div class="feat-desc">Fini les ruptures en plein travail. Soyez alerté quand un produit est presque épuisé, et commandez au bon moment.</div>
+      <div class="feat-points">
+        <div class="feat-point">Inventaire de tous vos produits</div>
+        <div class="feat-point">Alertes de stock faible</div>
+        <div class="feat-point">Historique des consommations</div>
+        <div class="feat-point">Suivi des commandes fournisseurs</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROLES APPRENTIS -->
+<section class="roles-section" id="roles">
+  <div class="section-label">Gestion de l'équipe</div>
+  <div class="gold-line"></div>
+  <h2 class="section-title">Un accès pour<br><em>chaque membre</em></h2>
+  <p class="section-sub">Du patron aux apprentis — chacun a son propre accès, avec les droits adaptés à son rôle.</p>
+
+  <div class="roles-grid reveal">
+
+    <div class="role-card patron">
+      <div class="role-icon">👑</div>
+      <div class="role-name">Patron</div>
+      <div class="role-badge">Accès complet</div>
+      <div class="role-perms">
+        <div class="perm-item yes">Tableau de bord & rapports</div>
+        <div class="perm-item yes">Gestion de la caisse</div>
+        <div class="perm-item yes">Agenda complet</div>
+        <div class="perm-item yes">Stock & fournisseurs</div>
+        <div class="perm-item yes">Créer les comptes équipe</div>
+        <div class="perm-item yes">Publications & vitrine</div>
+      </div>
+    </div>
+
+    <div class="role-card senior">
+      <div class="role-icon">✂️</div>
+      <div class="role-name">Apprenti Senior</div>
+      <div class="role-badge">Accès intermédiaire</div>
+      <div class="role-perms">
+        <div class="perm-item yes">Agenda & rendez-vous</div>
+        <div class="perm-item yes">Encaissement clients</div>
+        <div class="perm-item yes">Consulter le stock</div>
+        <div class="perm-item yes">Accueil des clients</div>
+        <div class="perm-item no">Rapports financiers</div>
+        <div class="perm-item no">Paramètres du salon</div>
+      </div>
+    </div>
+
+    <div class="role-card junior">
+      <div class="role-icon">🌱</div>
+      <div class="role-name">Apprenti Junior</div>
+      <div class="role-badge">Accès limité</div>
+      <div class="role-perms">
+        <div class="perm-item yes">Consulter l'agenda</div>
+        <div class="perm-item yes">Accueil des clients</div>
+        <div class="perm-item no">Caisse & encaissement</div>
+        <div class="perm-item no">Stock</div>
+        <div class="perm-item no">Rapports financiers</div>
+        <div class="perm-item no">Paramètres du salon</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-center">
+    <div class="section-label">Tarifs</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Simple et <em>transparent</em></h2>
+    <p class="section-sub">Un abonnement mensuel, payable par Mobile Money. Sans engagement. Résiliable à tout moment.</p>
+  </div>
+
+  <div class="pricing-grid reveal">
+
+    <div class="price-card">
+      <div class="price-header">
+        <div class="price-plan">Starter</div>
+        <div>
+          <span class="price-amount">2 000</span>
+          <span class="price-currency">XOF</span>
+        </div>
+        <div class="price-period">par mois</div>
+        <div class="price-for">Petit salon · 1 coiffeur</div>
+      </div>
+      <div class="price-body">
+        <div class="price-features">
+          <div class="pf-item">Agenda & réservations en ligne</div>
+          <div class="pf-item">Fiche clients basique</div>
+          <div class="pf-item">Caisse & encaissement</div>
+          <div class="pf-item">1 compte (patron seul)</div>
+          <div class="pf-item dim">Stock & alertes</div>
+          <div class="pf-item dim">Publications & vitrine</div>
+          <div class="pf-item dim">Comptes apprentis</div>
+        </div>
+        <button class="price-btn outline-btn">Commencer →</button>
+      </div>
+    </div>
+
+    <div class="price-card popular">
+      <div class="popular-tag">✦ Populaire</div>
+      <div class="price-header">
+        <div class="price-plan">Pro</div>
+        <div>
+          <span class="price-amount gold">5 000</span>
+          <span class="price-currency">XOF</span>
+        </div>
+        <div class="price-period">par mois</div>
+        <div class="price-for">Salon moyen · 2 à 4 coiffeurs</div>
+      </div>
+      <div class="price-body">
+        <div class="price-features">
+          <div class="pf-item">Tout du plan Starter</div>
+          <div class="pf-item">Gestion du stock & alertes</div>
+          <div class="pf-item">Publications photos</div>
+          <div class="pf-item">Comptes apprentis (Senior)</div>
+          <div class="pf-item">SMS fidélisation clients</div>
+          <div class="pf-item dim">Vidéos & carrousels</div>
+          <div class="pf-item dim">Rapports avancés</div>
+        </div>
+        <button class="price-btn gold-btn">✦ Choisir ce plan</button>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-header">
+        <div class="price-plan">Premium</div>
+        <div>
+          <span class="price-amount">10 000</span>
+          <span class="price-currency">XOF</span>
+        </div>
+        <div class="price-period">par mois</div>
+        <div class="price-for">Grand salon · équipe complète</div>
+      </div>
+      <div class="price-body">
+        <div class="price-features">
+          <div class="pf-item">Tout du plan Pro</div>
+          <div class="pf-item">Vidéos & carrousels</div>
+          <div class="pf-item">Rapports financiers avancés</div>
+          <div class="pf-item">Comptes Junior & Senior</div>
+          <div class="pf-item">Campagnes SMS illimitées</div>
+          <div class="pf-item">Support prioritaire</div>
+          <div class="pf-item">Offres promotionnelles boostées</div>
+        </div>
+        <button class="price-btn outline-btn">Commencer →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="section-center">
+    <div class="section-label">Témoignages</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Ils nous font <em>confiance</em></h2>
+  </div>
+
+  <div class="testi-grid reveal">
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"Avant je gérais tout dans un cahier. Maintenant mes clients réservent eux-mêmes, je reçois une notification. C'est une autre vie."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#C9A84C,#7A6530);color:#0A0A0B">A</div>
+        <div>
+          <div class="testi-name">Ama Koffi</div>
+          <div class="testi-salon">Salon Prestige, Atakpamé</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"Ce qui m'a convaincu c'est le bouton 'Réserver' sous mes photos. Une cliente a vu ma publication et a pris RDV sans même m'appeler."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#5294E0,#2a5490);color:#fff">K</div>
+        <div>
+          <div class="testi-name">Kofi Mensah</div>
+          <div class="testi-salon">Salon Élégance, Lomé</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"Les alertes de stock m'ont sauvé plusieurs fois. Je sais maintenant exactement quand commander mes produits."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#52C97A,#2a6540);color:#fff">F</div>
+        <div>
+          <div class="testi-name">Fatou Diallo</div>
+          <div class="testi-salon">Beauty Corner, Atakpamé</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-center">
+    <div class="section-label">Questions fréquentes</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Vous avez des <em>questions ?</em></h2>
+  </div>
+
+  <div class="faq-list reveal">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Ai-je besoin d'un ordinateur pour utiliser Coif'Togo ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Non ! Coif'Togo fonctionne entièrement sur votre smartphone Android ou iPhone. Pas besoin d'ordinateur, pas besoin de formation technique. Si vous savez utiliser WhatsApp, vous savez utiliser Coif'Togo.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Comment je paie mon abonnement ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Vous payez chaque mois par T-Money, Flooz ou Moov Money. Vous recevrez un rappel SMS avant la date de renouvellement. Aucune carte bancaire n'est nécessaire.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Est-ce que ça marche sans connexion Internet ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Les fonctions principales (agenda, caisse, clients) fonctionnent en mode hors-ligne et se synchronisent automatiquement quand la connexion revient. Idéal pour les zones où le réseau est instable.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Puis-je essayer avant de payer ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Oui ! Le premier mois est entièrement gratuit, sans engagement. Vous testez toutes les fonctionnalités de votre plan et décidez ensuite si vous continuez.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Combien de comptes apprentis puis-je créer ?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Avec le plan Pro, vous pouvez créer jusqu'à 3 comptes Apprenti Senior. Avec le plan Premium, vous avez un nombre illimité de comptes Junior et Senior, chacun avec ses propres droits d'accès.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="section-center" style="position:relative;z-index:2">
+    <div class="section-label">Commencer maintenant</div>
+    <div class="gold-line"></div>
+    <h2 class="section-title">Votre salon mérite<br><em>mieux qu'un cahier.</em></h2>
+    <p class="section-sub">Rejoignez les premiers salons de Atakpamé sur Coif'Togo. Le premier mois est gratuit.</p>
+  </div>
+
+  <div class="cta-form">
+    <input class="cta-input" type="text" placeholder="Nom de votre salon">
+    <input class="cta-input" type="tel" placeholder="Votre numéro WhatsApp">
+    <button class="btn-primary">✦ Je veux essayer gratuitement</button>
+  </div>
+
+  <p class="cta-note">✓ Premier mois gratuit &nbsp;·&nbsp; ✓ Aucun engagement &nbsp;·&nbsp; ✓ Paiement par Mobile Money</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Coif'Togo</div>
+  <div class="footer-copy">© 2026 Coif'Togo — Atakpamé, Togo</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Confidentialité</a>
+    <a href="#" class="footer-link">Conditions</a>
+    <a href="#" class="footer-link">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

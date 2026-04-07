@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coif'Togo — Réserver</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD4;
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --bg: #0E0C0A;
+    --bg2: #161310;
+    --bg3: #1E1A15;
+    --text-dark: #1A1510;
+    --text-mid: #5A5040;
+    --text-light: #9A8E7A;
+    --border: rgba(201,168,76,0.18);
+    --shadow: 0 8px 40px rgba(0,0,0,0.18);
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  /* Phone frame simulation */
+  .phone-wrap {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---- ÉCRAN 1 : ACCUEIL SALON ---- */
+  .screen { display: none; flex-direction: column; min-height: 100vh; }
+  .screen.active { display: flex; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 300px;
+    background: linear-gradient(160deg, #1a1208 0%, #2d2010 40%, #1a1208 100%);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 40%);
+  }
+
+  .hero-circles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .hc1 { width: 280px; height: 280px; top: -100px; right: -80px; }
+  .hc2 { width: 180px; height: 180px; bottom: -60px; left: -40px; }
+  .hc3 { width: 100px; height: 100px; top: 40px; left: 40px; border-color: rgba(201,168,76,0.2); }
+
+  .hero-back {
+    position: absolute;
+    top: 16px; left: 16px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    z-index: 10;
+    transition: all 0.2s;
+  }
+  .hero-back:hover { background: rgba(255,255,255,0.15); }
+
+  .hero-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px 24px 0;
+    background: linear-gradient(transparent, rgba(14,12,10,0.6) 100%);
+  }
+
+  .salon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .hero-salon-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .hero-location {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+  }
+
+  /* PULL HANDLE */
+  .pull-card {
+    background: var(--cream);
+    border-radius: 24px 24px 0 0;
+    margin-top: -24px;
+    position: relative;
+    z-index: 5;
+    flex: 1;
+  }
+
+  .pull-handle {
+    width: 40px; height: 4px;
+    background: rgba(0,0,0,0.12);
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  .pull-content { padding: 20px 20px 100px; }
+
+  /* STATS ROW */
+  .salon-stats {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+
+  .salon-stat {
+    flex: 1;
+    padding: 14px 8px;
+    text-align: center;
+    border-right: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .salon-stat:last-child { border-right: none; }
+
+  .ss-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+  }
+
+  .ss-label { font-size: 10px; color: var(--text-light); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+
+  /* GALLERY SCROLL */
+  .gallery-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 28px;
+    scrollbar-width: none;
+  }
+  .gallery-scroll::-webkit-scrollbar { display: none; }
+
+  .gallery-item {
+    flex-shrink: 0;
+    width: 110px;
+    height: 130px;
+    border-radius: 12px;
+    background: var(--bg3);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item .gimg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+
+  .gallery-item .g-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 6px 8px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    font-size: 10px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* SERVICES */
+  .services-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .service-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .service-item:hover, .service-item.selected {
+    border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.15);
+  }
+
+  .service-emoji { font-size: 26px; width: 44px; height: 44px; background: var(--gold-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .service-info { flex: 1; }
+  .service-name { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+  .service-duration { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .service-price { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--gold); }
+
+  /* TEAM */
+  .team-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 28px; scrollbar-width: none; }
+  .team-scroll::-webkit-scrollbar { display: none; }
+
+  .coiffeur-card {
+    flex-shrink: 0;
+    width: 90px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .coiffeur-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .coiffeur-card.selected .coiffeur-avatar { border-color: var(--gold); box-shadow: 0 0 16px rgba(201,168,76,0.3); }
+  .coiffeur-name { font-size: 12px; font-weight: 500; color: var(--text-dark); }
+  .coiffeur-spec { font-size: 10px; color: var(--text-light); margin-top: 2px; }
+
+  /* CTA BOTTOM */
+  .cta-bottom {
+    position: fixed;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 420px;
+    padding: 16px 20px;
+    background: linear-gradient(transparent, var(--cream) 30%);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-reserve {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold), #A8822A);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-reserve:hover { transform: translateY(-1px); box-shadow: 0 12px 36px rgba(201,168,76,0.5); }
+  .btn-reserve:active { transform: translateY(0); }
+
+  /* ---- ÉCRAN 2 : CALENDRIER ---- */
+  .screen-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 20px 16px;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+
+  .back-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.15s;
+  }
+  .back-btn:hover { transform: scale(1.05); }
+
+  .screen-header-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .screen-header-info p { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+  .calendar-wrap { padding: 20px; }
+
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .cal-month {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .cal-arrow {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .cal-arrow:hover { background: var(--gold-pale); border-color: var(--gold); }
+
+  .cal-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+  }
+
+  .cal-day-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .cal-cell {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .cal-cell:hover:not(.empty):not(.past) { background: var(--gold-pale); }
+  .cal-cell.past { color: var(--text-light); cursor: default; opacity: 0.5; }
+  .cal-cell.today { background: var(--gold-pale); color: var(--gold); font-weight: 700; }
+  .cal-cell.selected { background: var(--gold) !important; color: #fff !important; box-shadow: 0 4px 14px rgba(201,168,76,0.4); }
+  .cal-cell.has-slots::after {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 3px;
+  }
+  .cal-cell.empty { cursor: default; }
+
+  /* TIME SLOTS */
+  .slots-section { padding: 0 20px 100px; }
+
+  .slots-date-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .slot-btn {
+    padding: 12px 8px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(0,0,0,0.08);
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .slot-btn:hover:not(.taken) { border-color: var(--gold); background: var(--gold-pale); }
+  .slot-btn.selected-slot { border-color: var(--gold); background: var(--gold); color: #fff; box-shadow: 0 4px 14px rgba(201,168,76,0.35); }
+
+  .slot-time { font-size: 15px; font-weight: 600; color: inherit; }
+  .slot-coiff { font-size: 10px; color: var(--text-light); margin-top: 2px; }
+  .slot-btn.selected-slot .slot-coiff { color: rgba(255,255,255,0.75); }
+  .slot-btn.taken { opacity: 0.35; cursor: not-allowed; background: rgba(0,0,0,0.03); }
+
+  /* ---- ÉCRAN 3 : CONFIRMATION ---- */
+  .confirm-wrap { padding: 28px 20px 100px; flex: 1; display: flex; flex-direction: column; }
+
+  .confirm-icon {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #A8822A);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 8px 28px rgba(201,168,76,0.35);
+  }
+
+  .confirm-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .confirm-sub { text-align: center; font-size: 13px; color: var(--text-light); margin-bottom: 28px; }
+
+  .confirm-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .confirm-card-header {
+    background: linear-gradient(135deg, #1a1208, #2d2010);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .confirm-salon-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    border: 1.5px solid rgba(201,168,76,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .confirm-salon-name { font-family: 'Playfair Display', serif; font-size: 16px; color: #fff; }
+  .confirm-salon-loc { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  .confirm-details { padding: 0; }
+
+  .confirm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .confirm-row:last-child { border-bottom: none; }
+  .cr-label { font-size: 12px; color: var(--text-light); }
+  .cr-value { font-size: 14px; font-weight: 600; color: var(--text-dark); text-align: right; }
+  .cr-value.gold { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 18px; }
+
+  .confirm-note {
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .client-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .form-input {
+    padding: 13px 16px;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: #fff;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+
+  /* SUCCESS SCREEN */
+  .success-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 28px;
+    text-align: center;
+    background: var(--cream);
+  }
+
+  .success-anim {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #A8822A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 40px rgba(201,168,76,0.4);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .success-sub { font-size: 14px; color: var(--text-light); line-height: 1.6; margin-bottom: 32px; }
+
+  .success-detail {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    margin-bottom: 28px;
+  }
+
+  .sd-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 14px; }
+  .sd-row:last-child { border-bottom: none; }
+  .sd-label { color: var(--text-light); }
+  .sd-value { font-weight: 600; color: var(--text-dark); }
+
+  .btn-home {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold), #A8822A);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* NAV BAR */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 420px;
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,0,0,0.07);
+    display: flex;
+    padding: 8px 0 12px;
+    z-index: 50;
+  }
+
+  .nav-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 0;
+    transition: all 0.15s;
+  }
+
+  .nav-tab-icon { font-size: 20px; }
+  .nav-tab-label { font-size: 10px; color: var(--text-light); }
+  .nav-tab.active .nav-tab-label { color: var(--gold); font-weight: 600; }
+
+  /* ANIMATIONS */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen.active > * { animation: slideUp 0.35s ease both; }
+
+  /* SCROLL */
+  .scrollable { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .scrollable::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+
+  <!-- ========== ÉCRAN 1 : SALON ========== -->
+  <div class="screen active" id="screen1">
+
+    <div class="hero">
+      <div class="hero-pattern"></div>
+      <div class="hero-circles">
+        <div class="hero-circle hc1"></div>
+        <div class="hero-circle hc2"></div>
+        <div class="hero-circle hc3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="salon-badge">✦ Salon vérifié</div>
+        <div class="hero-salon-name">Salon Prestige</div>
+        <div class="hero-location">📍 Atakpamé, Quartier Centre · Ouvert jusqu'à 19h</div>
+      </div>
+    </div>
+
+    <div class="pull-card scrollable">
+      <div class="pull-handle"></div>
+      <div class="pull-content">
+
+        <!-- STATS -->
+        <div class="salon-stats">
+          <div class="salon-stat">
+            <div class="ss-value">4.9</div>
+            <div class="ss-label">Note</div>
+          </div>
+          <div class="salon-stat">
+            <div class="ss-value">143</div>
+            <div class="ss-label">Clients</div>
+          </div>
+          <div class="salon-stat">
+            <div class="ss-value">3</div>
+            <div class="ss-label">Coiffeurs</div>
+          </div>
+          <div class="salon-stat">
+            <div class="ss-value">8 ans</div>
+            <div class="ss-label">Expérience</div>
+          </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="section-title">Réalisations récentes</div>
+        <div class="gallery-scroll">
+          <div class="gallery-item">
+            <div class="gimg" style="background:linear-gradient(135deg,#2d1a0a,#1a0d05)">💇‍♀️</div>
+            <div class="g-overlay">Tresses</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gimg" style="background:linear-gradient(135deg,#0a1a2d,#05101a)">✂️</div>
+            <div class="g-overlay">Coupe homme</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gimg" style="background:linear-gradient(135deg,#1a0a2d,#0d0518)">🎨</div>
+            <div class="g-overlay">Coloration</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gimg" style="background:linear-gradient(135deg,#0a2d1a,#051a0d)">💆‍♀️</div>
+            <div class="g-overlay">Soin</div>
+          </div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="section-title">Choisir un service</div>
+        <div class="services-list">
+          <div class="service-item selected" onclick="selectService(this)">
+            <div class="service-emoji">✂️</div>
+            <div class="service-info">
+              <div class="service-name">Coupe + Finition</div>
+              <div class="service-duration">⏱ 30 min</div>
+            </div>
+            <div class="service-price">3 500 XOF</div>
+          </div>
+          <div class="service-item" onclick="selectService(this)">
+            <div class="service-emoji">💇‍♀️</div>
+            <div class="service-info">
+              <div class="service-name">Tresses africaines</div>
+              <div class="service-duration">⏱ 2h — 3h</div>
+            </div>
+            <div class="service-price">8 000 XOF</div>
+          </div>
+          <div class="service-item" onclick="selectService(this)">
+            <div class="service-emoji">🎨</div>
+            <div class="service-info">
+              <div class="service-name">Coloration + Soin</div>
+              <div class="service-duration">⏱ 1h30</div>
+            </div>
+            <div class="service-price">12 000 XOF</div>
+          </div>
+          <div class="service-item" onclick="selectService(this)">
+            <div class="service-emoji">🧔</div>
+            <div class="service-info">
+              <div class="service-name">Coupe homme + Barbe</div>
+              <div class="service-duration">⏱ 45 min</div>
+            </div>
+            <div class="service-price">5 000 XOF</div>
+          </div>
+        </div>
+
+        <!-- COIFFEURS -->
+        <div class="section-title">Choisir un coiffeur</div>
+        <div class="team-scroll">
+          <div class="coiffeur-card selected" onclick="selectCoiffeur(this)">
+            <div class="coiffeur-avatar" style="background:linear-gradient(135deg,#C9A84C,#7A6530);color:#0A0A0B">K</div>
+            <div class="coiffeur-name">Kofi</div>
+            <div class="coiffeur-spec">Patron</div>
+          </div>
+          <div class="coiffeur-card" onclick="selectCoiffeur(this)">
+            <div class="coiffeur-avatar" style="background:linear-gradient(135deg,#5294E0,#2a5490);color:#fff">F</div>
+            <div class="coiffeur-name">Fatou</div>
+            <div class="coiffeur-spec">Senior</div>
+          </div>
+          <div class="coiffeur-card" onclick="selectCoiffeur(this)">
+            <div class="coiffeur-avatar" style="background:linear-gradient(135deg,#52C97A,#2a6540);color:#fff">E</div>
+            <div class="coiffeur-name">Edem</div>
+            <div class="coiffeur-spec">Junior</div>
+          </div>
+          <div class="coiffeur-card" onclick="selectCoiffeur(this)">
+            <div class="coiffeur-avatar" style="background:linear-gradient(135deg,#888,#444);color:#fff">?</div>
+            <div class="coiffeur-name">Peu importe</div>
+            <div class="coiffeur-spec">1er disponible</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cta-bottom">
+      <button class="btn-reserve" onclick="goTo('screen2')">Choisir une date et heure →</button>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-tab active"><div class="nav-tab-icon">🏠</div><div class="nav-tab-label">Accueil</div></div>
+      <div class="nav-tab"><div class="nav-tab-icon">📅</div><div class="nav-tab-label">Mes RDV</div></div>
+      <div class="nav-tab"><div class="nav-tab-icon">📸</div><div class="nav-tab-label">Galerie</div></div>
+      <div class="nav-tab"><div class="nav-tab-icon">👤</div><div class="nav-tab-label">Profil</div></div>
+    </div>
+  </div>
+
+  <!-- ========== ÉCRAN 2 : CALENDRIER ========== -->
+  <div class="screen" id="screen2">
+
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen1')">←</button>
+      <div class="screen-header-info">
+        <h2>Choisir une date</h2>
+        <p>Coupe + Finition · Kofi</p>
+      </div>
+    </div>
+
+    <div class="scrollable">
+      <div class="calendar-wrap">
+        <div class="cal-nav">
+          <div class="cal-arrow">‹</div>
+          <div class="cal-month">Avril 2026</div>
+          <div class="cal-arrow">›</div>
+        </div>
+
+        <div class="cal-days-header">
+          <div class="cal-day-label">Lun</div>
+          <div class="cal-day-label">Mar</div>
+          <div class="cal-day-label">Mer</div>
+          <div class="cal-day-label">Jeu</div>
+          <div class="cal-day-label">Ven</div>
+          <div class="cal-day-label">Sam</div>
+          <div class="cal-day-label">Dim</div>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="slots-section" id="slotsSection" style="display:none">
+        <div class="slots-date-label" id="slotDateLabel">Mercredi 8 avril</div>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+    </div>
+
+    <div class="cta-bottom">
+      <button class="btn-reserve" onclick="goTo('screen3')" id="btnNext2" style="opacity:0.5;pointer-events:none">Confirmer ce créneau →</button>
+    </div>
+  </div>
+
+  <!-- ========== ÉCRAN 3 : CONFIRMATION ========== -->
+  <div class="screen" id="screen3">
+
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen2')">←</button>
+      <div class="screen-header-info">
+        <h2>Confirmer le RDV</h2>
+        <p>Plus qu'une étape !</p>
+      </div>
+    </div>
+
+    <div class="scrollable">
+      <div class="confirm-wrap">
+
+        <div class="confirm-card">
+          <div class="confirm-card-header">
+            <div class="confirm-salon-avatar">💈</div>
+            <div>
+              <div class="confirm-salon-name">Salon Prestige</div>
+              <div class="confirm-salon-loc">📍 Atakpamé, Quartier Centre</div>
+            </div>
+          </div>
+          <div class="confirm-details">
+            <div class="confirm-row">
+              <span class="cr-label">Service</span>
+              <span class="cr-value">Coupe + Finition</span>
+            </div>
+            <div class="confirm-row">
+              <span class="cr-label">Coiffeur</span>
+              <span class="cr-value">Kofi Mensah</span>
+            </div>
+            <div class="confirm-row">
+              <span class="cr-label">Date</span>
+              <span class="cr-value" id="confirmDate">—</span>
+            </div>
+            <div class="confirm-row">
+              <span class="cr-label">Heure</span>
+              <span class="cr-value" id="confirmTime">—</span>
+            </div>
+            <div class="confirm-row">
+              <span class="cr-label">Durée</span>
+              <span class="cr-value">30 minutes</span>
+            </div>
+            <div class="confirm-row">
+              <span class="cr-label">Prix</span>
+              <span class="cr-value gold">3 500 XOF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="confirm-note">
+          <span>📱</span>
+          <span>Vous recevrez un rappel SMS 1 heure avant votre rendez-vous. Paiement sur place en cash ou Mobile Money.</span>
+        </div>
+
+        <div class="client-form">
+          <div class="form-field">
+            <label class="form-label">Votre prénom</label>
+            <input class="form-input" type="text" placeholder="Ex: Ama">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Numéro de téléphone</label>
+            <input class="form-input" type="tel" placeholder="+228 9X XX XX XX">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="cta-bottom">
+      <button class="btn-reserve" onclick="goTo('screen4')">✓ Confirmer mon rendez-vous</button>
+    </div>
+  </div>
+
+  <!-- ========== ÉCRAN 4 : SUCCÈS ========== -->
+  <div class="screen" id="screen4">
+    <div class="success-screen">
+      <div class="success-anim">✓</div>
+      <div class="success-title">RDV confirmé !</div>
+      <div class="success-sub">Votre rendez-vous a été enregistré.<br>Un SMS de confirmation vous sera envoyé.</div>
+
+      <div class="success-detail">
+        <div class="sd-row"><span class="sd-label">Salon</span><span class="sd-value">Salon Prestige</span></div>
+        <div class="sd-row"><span class="sd-label">Service</span><span class="sd-value">Coupe + Finition</span></div>
+        <div class="sd-row"><span class="sd-label">Coiffeur</span><span class="sd-value">Kofi</span></div>
+        <div class="sd-row" id="successDate"><span class="sd-label">Date</span><span class="sd-value">—</span></div>
+        <div class="sd-row" id="successTime"><span class="sd-label">Heure</span><span class="sd-value">—</span></div>
+        <div class="sd-row"><span class="sd-label">Prix</span><span class="sd-value" style="color:var(--gold)">3 500 XOF</span></div>
+      </div>
+
+      <button class="btn-home" onclick="goTo('screen1')">← Retour à l'accueil</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Navigation
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // Service selection
+  function selectService(el) {
+    document.querySelectorAll('.service-item').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Coiffeur selection
+  function selectCoiffeur(el) {
+    document.querySelectorAll('.coiffeur-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Calendar
+  const slots = {
+    7: ['09:00','09:30','11:00','14:00','15:30','17:00'],
+    8: ['09:00','10:30','11:30','14:00','16:00'],
+    9: ['09:30','10:00','14:30','15:00','16:30'],
+    10: ['09:00','11:00','14:00','17:00'],
+    11: [],
+    13: ['09:00','10:00','11:00','14:00','15:00','16:00','17:00'],
+    14: ['09:30','11:00','14:30','16:00'],
+    15: ['10:00','14:00','15:30'],
+    16: ['09:00','11:30','14:00','16:30'],
+    17: ['09:00','10:30','14:00'],
+  };
+
+  let selectedDate = null;
+  let selectedSlot = null;
+
+  function buildCalendar() {
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    // April 2026 starts on Wednesday (day 3, 0-indexed Mon=0)
+    const startDay = 2; // Wednesday
+    const daysInMonth = 30;
+    const today = 6; // April 6
+
+    // Empty cells
+    for (let i = 0; i < startDay; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell empty';
+      grid.appendChild(cell);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell';
+      cell.textContent = d;
+
+      if (d < today) cell.classList.add('past');
+      else if (d === today) cell.classList.add('today');
+
+      if (slots[d] && slots[d].length > 0) cell.classList.add('has-slots');
+
+      if (d >= today) {
+        cell.onclick = () => selectDay(d, cell);
+      }
+
+      grid.appendChild(cell);
+    }
+  }
+
+  const dayNames = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const monthName = 'avril 2026';
+
+  function getDayName(day) {
+    // April 1 = Wednesday (index 2 in Mon-based)
+    const idx = (2 + day - 1) % 7;
+    return dayNames[idx];
+  }
+
+  function selectDay(d, cell) {
+    document.querySelectorAll('.cal-cell').forEach(c => c.classList.remove('selected'));
+    cell.classList.add('selected');
+    selectedDate = d;
+    selectedSlot = null;
+    document.getElementById('btnNext2').style.opacity = '0.5';
+    document.getElementById('btnNext2').style.pointerEvents = 'none';
+    showSlots(d);
+  }
+
+  function showSlots(d) {
+    const section = document.getElementById('slotsSection');
+    const label = document.getElementById('slotDateLabel');
+    const grid = document.getElementById('slotsGrid');
+
+    label.textContent = getDayName(d) + ' ' + d + ' ' + monthName;
+    grid.innerHTML = '';
+
+    const daySlots = slots[d] || [];
+    const takenSlots = ['10:30'];
+
+    if (daySlots.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-light);padding:20px;font-size:13px">Aucun créneau disponible ce jour</div>';
+      section.style.display = 'block';
+      return;
+    }
+
+    daySlots.forEach(time => {
+      const btn = document.createElement('div');
+      btn.className = 'slot-btn' + (takenSlots.includes(time) ? ' taken' : '');
+      btn.innerHTML = `<div class="slot-time">${time}</div><div class="slot-coiff">Kofi</div>`;
+
+      if (!takenSlots.includes(time)) {
+        btn.onclick = () => {
+          document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected-slot'));
+          btn.classList.add('selected-slot');
+          selectedSlot = time;
+
+          // Update confirm screen
+          const dateStr = getDayName(d) + ' ' + d + ' ' + monthName;
+          document.getElementById('confirmDate').textContent = dateStr;
+          document.getElementById('confirmTime').textContent = time;
+          document.getElementById('successDate').querySelector('.sd-value').textContent = dateStr;
+          document.getElementById('successTime').querySelector('.sd-value').textContent = time;
+
+          document.getElementById('btnNext2').style.opacity = '1';
+          document.getElementById('btnNext2').style.pointerEvents = 'auto';
+        };
+      }
+
+      grid.appendChild(btn);
+    });
+
+    section.style.display = 'block';
+  }
+
+  buildCalendar();
+</script>
+</body>
+</html>
